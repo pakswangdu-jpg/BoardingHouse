@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boarding House Reservation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Boarding House Reservation System</h1>
+    </header>
+
+    <main>
+        <!-- Login & Register Buttons -->
+        <section id="loginButtonSection">
+            <button id="showLoginBtn">Login</button>
+            
+            <button id="showRegisterBtn">Register</button>
+        </section>
+
+        <!-- Login Form -->
+        <section class="login-form" id="loginFormSection" style="display:none;">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="username">Username:</label>
+                <input type="text" id="username" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p id="loginMessage" style="color:red;"></p>
+        </section>
+
+        <!-- Register Form -->
+        <section class="register-form" id="registerFormSection" style="display:none;">
+            <h2>Register Tenant</h2>
+            <form id="registerForm">
+                <label for="newUsername">Username:</label>
+                <input type="text" id="newUsername" required>
+                <label for="newPassword">Password:</label>
+                <input type="password" id="newPassword" required>
+                <br>
+                <button type="submit">Register</button>
+            </form>
+            <p id="registerMessage" style="color:red;"></p>
+        </section>
+
+        <!-- Logout Button -->
+        <section id="logoutSection" style="display:none;">
+            <p>Logged in as: <span id="currentUserDisplay"></span></p>
+            <button id="logoutBtn">Logout</button>
+        </section>
+
+        <!-- Reservation History -->
+        <section class="reservation-history" id="historySection" style="display:none;">
+            <h2>Your Reservation History</h2>
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Room Type</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- User-specific reservations appear here -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Reservation Form -->
+        <section class="reservation-form" id="reservationSection" style="display:none;">
+            <h2>Book a Room</h2>
+            <form id="bookingForm">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                <label for="room">Room Type:</label>
+                <select id="room">
+                    <option value="single">Single</option>
+                    <option value="double">Double</option>
+                    <option value="shared">Shared</option>
+                </select>
+                <label for="checkin">Check-in Date:</label>
+                <input type="date" id="checkin" required>
+                <label for="checkout">Check-out Date:</label>
+                <input type="date" id="checkout" required>
+                <button type="submit">Reserve</button>
+            </form>
+        </section>
+
+        <!-- All Reservations Table (Admin View) -->
+        <section class="reservation-list" id="reservationListSection" style="display:none;">
+            <h2>All Reservations</h2>
+            <table id="reservationTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Room Type</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>User</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Reservations appear here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
